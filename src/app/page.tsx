@@ -1,8 +1,14 @@
-import Filters, { type SearchFilters } from "@/components/Filters";
-import PropertyCard from "@/components/PropertyCard";
+import type { SearchFilters } from "@/components/Filters";
+import Catalog from "@/components/site/Catalog";
+import Categories from "@/components/site/Categories";
+import Closing from "@/components/site/Closing";
+import Featured from "@/components/site/Featured";
+import Hero from "@/components/site/Hero";
+import SearchPanel from "@/components/site/SearchPanel";
+import { imageUrl } from "@/lib/format";
 import { parseAmount } from "@/lib/money";
 import { createPublicClient } from "@/lib/supabase/public";
-import { CURRENCIES, OPERATIONS, PROPERTY_TYPES, type Property } from "@/lib/types";
+import { CURRENCIES, OPERATIONS, PROPERTY_TYPES, type Property, type PropertyType } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -48,29 +54,39 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   if (filters.min) query = query.gte("price", Number(filters.min));
   if (filters.max) query = query.lte("price", Number(filters.max));
 
-  const [{ data, error }, comunasResult] = await Promise.all([
+  // "published" alimenta portada, categorías, destacada y comunas; "query" son los resultados filtrados.
+  const [{ data, error }, overview] = await Promise.all([
     query,
-    supabase.from("properties").select("comuna").eq("status", "publicada"),
+    supabase.from("properties").select("*").eq("status", "publicada").order("created_at", { ascending: false }),
   ]);
   if (error) throw new Error(error.message);
+  if (overview.error) throw new Error(overview.error.message);
 
   const properties = data as Property[];
-  const comunas = [...new Set((comunasResult.data ?? []).map((row) => row.comuna as string))].sort((a, b) =>
-    a.localeCompare(b, "es"),
-  );
+  const published = overview.data as Property[];
+  const comunas = [...new Set(published.map((p) => p.comuna))].sort((a, b) => a.localeCompare(b, "es"));
+  const cover = (p?: Property) => (p?.images[0] ? imageUrl(p.images[0]) : null);
+  const categories = Object.fromEntries(
+    Object.keys(PROPERTY_TYPES).map((type) => {
+      const ofType = published.filter((p) => p.property_type === type);
+      return [type, { count: ofType.length, image: cover(ofType.find((p) => p.images.length > 0)) }];
+    }),
+  ) as Record<PropertyType, { count: number; image: string | null }>;
+  const featured = published.find((p) => p.images.length > 0) ?? published[0];
+  const heroImage = process.env.NEXT_PUBLIC_HERO_IMAGE || cover(featured);
 
   return (
     <>
-      <Filters filters={filters} comunas={comunas} />
-      {properties.length === 0 ? (
-        <p className="py-16 text-center text-stone-500">No encontramos propiedades con esos filtros.</p>
-      ) : (
-        <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {properties.map((property) => (
-            <PropertyCard key={property.id} property={property} />
-          ))}
-        </ul>
-      )}
+      <Hero image={heroImage} />
+      <SearchPanel filters={filters} comunas={comunas} />
+      <Categories data={categories} />
+      {featured && <Featured property={featured} />}
+      <section id="propiedades" className="shell pb-20 lg:pb-28">
+        <p className="eyebrow">Catálogo</p>
+        <h2 className="heading mt-3 mb-8">Propiedades disponibles</h2>
+        <Catalog properties={properties} />
+      </section>
+      <Closing />
     </>
   );
 }
