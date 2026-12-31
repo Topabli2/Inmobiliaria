@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@layer components {
+  .field {
+    @apply w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base focus:border-stone-900 focus:outline-none;
+  }
+  .label {
+    @apply flex flex-col gap-1 text-sm font-medium text-stone-700;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg bg-stone-900 px-4 py-2 font-medium text-white hover:bg-stone-700 disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm font-medium hover:bg-stone-100 disabled:opacity-50;
+  }
+}
+
+/* Formato de las descripciones (editor y página pública) */
+.rich { color: var(--color-stone-700); }
+.rich > * + * { margin-top: 0.75rem; }
+.rich p:empty { min-height: 1.5em; }
+.rich h2 { font-size: 1.25rem; font-weight: 600; color: var(--color-stone-900); }
+.rich h3 { font-size: 1.1rem; font-weight: 600; color: var(--color-stone-900); }
+.rich ul { list-style: disc; padding-left: 1.25rem; }
+.rich ol { list-style: decimal; padding-left: 1.25rem; }
+.rich blockquote { border-left: 3px solid var(--color-stone-300); padding-left: 0.75rem; }
