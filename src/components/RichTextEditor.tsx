@@ -44,15 +44,15 @@ export default function RichTextEditor({ initial, onChange }: { initial: string;
   ] as const;
 
   return (
-    <div className="overflow-hidden rounded-lg border border-stone-300 bg-white focus-within:border-stone-900">
-      <div className="flex flex-wrap gap-1 border-b border-stone-200 bg-stone-50 p-2">
+    <div className="overflow-hidden rounded-lg border border-line bg-white focus-within:border-forest">
+      <div className="flex flex-wrap gap-1 border-b border-line bg-paper p-2">
         {buttons.map(([key, label, run]) => (
           <button
             key={key}
             type="button"
             onClick={run}
             aria-pressed={!!active?.[key]}
-            className={`rounded-md px-2 py-1 text-sm ${active?.[key] ? "bg-stone-900 text-white" : "hover:bg-stone-200"}`}
+            className={`rounded-md px-2 py-1 text-sm ${active?.[key] ? "bg-forest text-white" : "hover:bg-line"}`}
           >
             {label}
           </button>

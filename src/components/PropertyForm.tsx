@@ -177,11 +177,11 @@ export default function PropertyForm({ property }: { property?: Property }) {
   const area = { type: "number", min: 0, step: "any" } as const;
 
   return (
-    <form onSubmit={onSubmit} className="max-w-3xl space-y-6 rounded-2xl border border-stone-200 bg-white p-4 sm:p-6">
+    <form onSubmit={onSubmit} className="max-w-3xl space-y-6 rounded-2xl border border-line bg-white p-4 sm:p-6">
       {input("title", "Título", { required: true, minLength: 3, maxLength: 150 })}
       <div className="label">
         Descripción
-        <div className="font-normal text-stone-900">
+        <div className="font-normal text-ink">
           <RichTextEditor initial={property ? toEditorContent(property.description) : ""} onChange={setDescription} />
         </div>
       </div>
@@ -223,7 +223,7 @@ export default function PropertyForm({ property }: { property?: Property }) {
       {input("contact_phone", "WhatsApp de contacto (opcional)", { type: "tel", placeholder: "56912345678" })}
 
       <fieldset>
-        <legend className="mb-2 text-sm font-medium text-stone-700">Fotos</legend>
+        <legend className="mb-2 text-sm font-medium text-muted">Fotos</legend>
         <input
           type="file"
           multiple
@@ -236,7 +236,7 @@ export default function PropertyForm({ property }: { property?: Property }) {
         />
         <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {photos.map((photo, i) => (
-            <li key={photo.key} className="overflow-hidden rounded-xl border border-stone-200">
+            <li key={photo.key} className="overflow-hidden rounded-xl border border-line">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={photo.preview} alt={`Foto ${i + 1}`} className="aspect-[4/3] w-full object-cover" />
               <div className="flex justify-between gap-1 p-2 text-sm">
@@ -254,11 +254,11 @@ export default function PropertyForm({ property }: { property?: Property }) {
             </li>
           ))}
         </ul>
-        <p className="mt-2 text-xs text-stone-500">Los cambios en las fotos se aplican al guardar.</p>
+        <p className="mt-2 text-xs text-muted">Los cambios en las fotos se aplican al guardar.</p>
       </fieldset>
 
       <fieldset>
-        <legend className="mb-2 text-sm font-medium text-stone-700">Videos (máx. {MAX_VIDEO_MB} MB cada uno)</legend>
+        <legend className="mb-2 text-sm font-medium text-muted">Videos (máx. {MAX_VIDEO_MB} MB cada uno)</legend>
         <input
           type="file"
           multiple
@@ -271,7 +271,7 @@ export default function PropertyForm({ property }: { property?: Property }) {
         />
         <ul className="mt-3 grid gap-3 sm:grid-cols-2">
           {videos.map((video) => (
-            <li key={video.key} className="overflow-hidden rounded-xl border border-stone-200">
+            <li key={video.key} className="overflow-hidden rounded-xl border border-line">
               <video src={video.preview} controls preload="metadata" className="aspect-video w-full bg-black" />
               <button
                 type="button"

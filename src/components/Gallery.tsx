@@ -7,7 +7,7 @@ export default function Gallery({ images, title }: { images: string[]; title: st
   const track = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
 
-  if (images.length === 0) return <div className="aspect-[4/3] rounded-2xl bg-stone-200" />;
+  if (images.length === 0) return <div className="aspect-[4/3] rounded-2xl bg-line" />;
 
   const goTo = (index: number) =>
     track.current?.scrollTo({ left: index * track.current.clientWidth, behavior: "smooth" });
@@ -18,7 +18,7 @@ export default function Gallery({ images, title }: { images: string[]; title: st
         <div
           ref={track}
           onScroll={(e) => setCurrent(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
-          className="flex snap-x snap-mandatory overflow-x-auto rounded-2xl bg-stone-900 [scrollbar-width:none]"
+          className="flex snap-x snap-mandatory overflow-x-auto rounded-2xl bg-forest [scrollbar-width:none]"
         >
           {images.map((src, i) => (
             // eslint-disable-next-line @next/next/no-img-element
@@ -44,7 +44,7 @@ export default function Gallery({ images, title }: { images: string[]; title: st
               type="button"
               onClick={() => goTo(i)}
               aria-label={`Ver foto ${i + 1}`}
-              className={`shrink-0 overflow-hidden rounded-lg border-2 ${i === current ? "border-stone-900" : "border-transparent"}`}
+              className={`shrink-0 overflow-hidden rounded-lg border-2 ${i === current ? "border-forest" : "border-transparent"}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={src} alt="" loading="lazy" className="h-16 w-20 object-cover" />

@@ -1,6 +1,6 @@
 import { BUCKET, VIDEO_BUCKET, type Currency } from "./types";
 
-export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || "Mi Inmobiliaria";
+export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || "Austral Propiedades";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 
 const number = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 2 });
