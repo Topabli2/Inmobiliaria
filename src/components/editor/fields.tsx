@@ -37,6 +37,19 @@ async function upload(file: File, keepFormat: boolean) {
   return path;
 }
 
+/** Para usar archivos que ya están publicados (carpeta public o Vercel) sin gastar Supabase. */
+function PathInput({ value, onChange, example }: { value: string; onChange: (path: string) => void; example: string }) {
+  return (
+    <input
+      aria-label="Ruta o link del archivo"
+      value={value}
+      onChange={(e) => onChange(e.target.value.trim())}
+      placeholder={`o escribe una ruta o link: ${example}`}
+      className="field text-sm text-ink"
+    />
+  );
+}
+
 export function ImageField({
   label,
   value,
@@ -81,8 +94,25 @@ export function ImageField({
           </button>
         )}
       </div>
+      <PathInput value={value} onChange={onChange} example="/portada.jpg" />
     </div>
   );
+}
+
+/** Comprueba que el navegador pueda decodificar la imagen del video antes de subirlo. */
+function canPlay(file: File) {
+  return new Promise<boolean>((resolve) => {
+    const video = document.createElement("video");
+    const url = URL.createObjectURL(file);
+    const done = (ok: boolean) => {
+      URL.revokeObjectURL(url);
+      resolve(ok);
+    };
+    video.onloadedmetadata = () => done(video.videoWidth > 0);
+    video.onerror = () => done(false);
+    video.preload = "metadata";
+    video.src = url;
+  });
 }
 
 export function VideoField({ label, value, onChange }: { label: string; value: string; onChange: (path: string) => void }) {
@@ -94,6 +124,11 @@ export function VideoField({ label, value, onChange }: { label: string; value: s
     if (!file) return;
     if (!["video/mp4", "video/webm"].includes(file.type) || file.size > 50 * 1024 * 1024) {
       return alert("El video debe ser MP4 o WebM y pesar máximo 50 MB.");
+    }
+    if (!(await canPlay(file))) {
+      return alert(
+        "Este navegador no puede mostrar la imagen de ese video (suele pasar con videos HEVC/H.265 de iPhone). Conviértelo a MP4 H.264 y súbelo de nuevo.",
+      );
     }
     setBusy(true);
     try {
@@ -119,6 +154,7 @@ export function VideoField({ label, value, onChange }: { label: string; value: s
           </button>
         )}
       </div>
+      <PathInput value={value} onChange={onChange} example="/portada.mp4" />
     </div>
   );
 }

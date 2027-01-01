@@ -74,7 +74,7 @@ export default function BlockForm({ block: b, properties, onChange }: Props) {
         <div className="grid gap-4 sm:grid-cols-2">
           {b.images.map((path, i) => (
             <ImageField
-              key={path}
+              key={i}
               label={`Foto ${i + 1}`}
               value={path}
               onChange={(next) => onChange({ images: next ? b.images.map((p, n) => (n === i ? next : p)) : b.images.filter((_, n) => n !== i) })}
