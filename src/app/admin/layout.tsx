@@ -1,13 +1,16 @@
 import Link from "next/link";
 import Logo from "@/components/site/Logo";
+import { getPublishedContent } from "@/lib/content/get";
 
-export default function AdminShell({ children }: { children: React.ReactNode }) {
+export default async function AdminShell({ children }: { children: React.ReactNode }) {
+  const { brand } = await getPublishedContent();
+
   return (
     <>
       <header className="border-b border-line bg-white">
         <div className="shell !max-w-5xl py-3">
           <Link href="/" className="inline-block">
-            <Logo />
+            <Logo {...brand} />
           </Link>
         </div>
       </header>

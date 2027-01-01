@@ -12,10 +12,7 @@ const TILES: [PropertyType, string, string][] = [
 
 export default function Categories({ data }: { data: Record<PropertyType, { count: number; image: string | null }> }) {
   return (
-    <section className="shell py-20 lg:py-28">
-      <p className="eyebrow">Exploración rápida</p>
-      <h2 className="heading mt-3 mb-10">Encuentra tu forma de habitar</h2>
-      <div className="grid auto-rows-[11rem] grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:auto-rows-[15rem]">
+    <div className="grid auto-rows-[11rem] grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:auto-rows-[15rem]">
         {TILES.map(([type, title, span]) => {
           const { count, image } = data[type];
           return (
@@ -42,7 +39,6 @@ export default function Categories({ data }: { data: Record<PropertyType, { coun
             </Link>
           );
         })}
-      </div>
-    </section>
+    </div>
   );
 }

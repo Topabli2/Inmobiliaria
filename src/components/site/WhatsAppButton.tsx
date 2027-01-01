@@ -4,8 +4,8 @@ import { MessageCircle } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { whatsappContactUrl } from "@/lib/social";
 
-export default function WhatsAppButton() {
-  const url = whatsappContactUrl("Hola, quiero más información.");
+export default function WhatsAppButton({ phone }: { phone: string }) {
+  const url = whatsappContactUrl(phone, "Hola, quiero más información.");
   // La ficha de cada propiedad ya tiene su propio botón de consulta.
   if (usePathname().startsWith("/propiedades/") || !url) return null;
 

@@ -11,12 +11,15 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   return (
     <>
       <nav className="mb-6 flex items-center justify-between gap-2">
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Link href="/admin" className="btn-secondary">
             Propiedades
           </Link>
           <Link href="/admin/nueva" className="btn text-sm">
             + Nueva
+          </Link>
+          <Link href="/admin/sitio" className="btn-secondary">
+            Editor del sitio →
           </Link>
         </div>
         <form action={signOut}>

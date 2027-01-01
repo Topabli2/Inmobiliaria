@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource-variable/plus-jakarta-sans";
-import { SITE_NAME, SITE_URL } from "@/lib/format";
+import { DEFAULT_CONTENT } from "@/lib/content/schema";
+import { SITE_URL } from "@/lib/format";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
+  title: DEFAULT_CONTENT.brand.name,
   description: "Propiedades en venta y arriendo.",
 };
 

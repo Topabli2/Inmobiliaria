@@ -1,0 +1,94 @@
+"use client";
+
+import { useState } from "react";
+import { siteImage, SITE_BUCKET } from "@/lib/content/images";
+import { resizeImage } from "@/lib/resize-image";
+import { createClient } from "@/lib/supabase/client";
+
+type TextProps = {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  multiline?: boolean;
+  placeholder?: string;
+};
+
+export function Text({ label, value, onChange, multiline, placeholder }: TextProps) {
+  const props = { value, placeholder, className: "field text-ink" };
+  return (
+    <label className="label">
+      {label}
+      {multiline ? (
+        <textarea {...props} rows={3} onChange={(e) => onChange(e.target.value)} />
+      ) : (
+        <input {...props} onChange={(e) => onChange(e.target.value)} />
+      )}
+    </label>
+  );
+}
+
+/** Sube la foto a Supabase y devuelve su ruta. Con keepFormat (logo) conserva la transparencia. */
+async function upload(file: File, keepFormat: boolean) {
+  const blob = keepFormat ? file : await resizeImage(file, 2200);
+  const type = blob.type || "image/jpeg";
+  const path = `${crypto.randomUUID()}.${type.split("/")[1].replace("jpeg", "jpg")}`;
+  const { error } = await createClient().storage.from(SITE_BUCKET).upload(path, blob, { contentType: type, cacheControl: "31536000" });
+  if (error) throw new Error(error.message);
+  return path;
+}
+
+export function ImageField({
+  label,
+  value,
+  onChange,
+  keepFormat = false,
+}: {
+  label: string;
+  value: string;
+  onChange: (path: string) => void;
+  keepFormat?: boolean;
+}) {
+  const [busy, setBusy] = useState(false);
+
+  async function pick(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setBusy(true);
+    try {
+      onChange(await upload(file, keepFormat));
+    } catch (err) {
+      alert(`No se pudo subir la imagen: ${(err as Error).message}`);
+    }
+    setBusy(false);
+  }
+
+  return (
+    <div className="label">
+      {label}
+      <div className="flex flex-wrap items-center gap-3">
+        {value && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={siteImage(value)} alt="" className="h-20 w-28 rounded-lg border border-line bg-paper object-contain" />
+        )}
+        <label className="btn-secondary text-ink">
+          {busy ? "Subiendo…" : value ? "Cambiar" : "Subir foto"}
+          <input type="file" accept="image/jpeg,image/png,image/webp" onChange={pick} disabled={busy} className="sr-only" />
+        </label>
+        {value && (
+          <button type="button" onClick={() => onChange("")} className="text-sm text-red-700 underline">
+            Quitar
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function move<T>(list: T[], index: number, step: number) {
+  const target = index + step;
+  if (target < 0 || target >= list.length) return list;
+  const next = [...list];
+  [next[index], next[target]] = [next[target], next[index]];
+  return next;
+}

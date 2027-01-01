@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import Gallery from "@/components/Gallery";
 import ShareButtons from "@/components/ShareButtons";
+import { getPublishedContent } from "@/lib/content/get";
 import { toSafeHtml } from "@/lib/description";
 import { SITE_URL, formatNumber, formatPrice, imageUrl, videoUrl, whatsappUrl } from "@/lib/format";
 import { createPublicClient } from "@/lib/supabase/public";
@@ -45,6 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PropertyPage({ params }: Props) {
   const p = await getProperty((await params).id);
   if (!p) notFound();
+  const { contact } = await getPublishedContent();
 
   const features = [
     ["m² construidos", p.built_m2 ? formatNumber(p.built_m2) : null],
@@ -125,7 +127,7 @@ export default async function PropertyPage({ params }: Props) {
         {/* Fijo abajo en celular, columna lateral en escritorio */}
         <aside className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-white p-3 lg:sticky lg:top-24 lg:self-start lg:rounded-2xl lg:border lg:p-5">
           <a
-            href={whatsappUrl(p.contact_phone, p.title, p.id)}
+            href={whatsappUrl(p.contact_phone || contact.whatsapp, p.title, p.id)}
             target="_blank"
             rel="noopener noreferrer"
             className="block rounded-full bg-forest px-4 py-3.5 text-center font-semibold text-white transition duration-300 ease-lux hover:bg-night"

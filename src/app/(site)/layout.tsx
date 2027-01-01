@@ -1,17 +1,14 @@
-import { Suspense } from "react";
-import Footer from "@/components/site/Footer";
-import Navbar from "@/components/site/Navbar";
-import WhatsAppButton from "@/components/site/WhatsAppButton";
+import type { Metadata } from "next";
+import SiteFrame from "@/components/site/SiteFrame";
+import { getPublishedContent } from "@/lib/content/get";
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <Suspense>
-        <Navbar />
-      </Suspense>
-      <main>{children}</main>
-      <Footer />
-      <WhatsAppButton />
-    </>
-  );
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { brand, hero } = await getPublishedContent();
+  return { title: { default: brand.name, template: `%s | ${brand.name}` }, description: hero.subtitle };
+}
+
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  return <SiteFrame content={await getPublishedContent()}>{children}</SiteFrame>;
 }

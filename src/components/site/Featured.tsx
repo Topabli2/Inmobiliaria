@@ -3,10 +3,10 @@ import Link from "next/link";
 import { formatPrice, imageUrl } from "@/lib/format";
 import { OPERATIONS, PROPERTY_TYPES, type Property } from "@/lib/types";
 
-/** Pieza editorial con la propiedad publicada más reciente. */
-export default function Featured({ property: p }: { property: Property }) {
+/** Pieza editorial con una propiedad destacada. */
+export default function Featured({ property: p, id, label }: { property: Property; id: string; label: string }) {
   return (
-    <section id="destacadas" className="shell pb-20 lg:pb-28">
+    <section id={id} className="shell py-10">
       <Link href={`/propiedades/${p.id}`} className="group grid overflow-hidden rounded-3xl border border-line bg-white lg:grid-cols-[1.4fr_1fr]">
         <div className="aspect-[4/3] overflow-hidden bg-forest lg:aspect-auto lg:min-h-[30rem]">
           {p.images[0] && (
@@ -15,7 +15,7 @@ export default function Featured({ property: p }: { property: Property }) {
           )}
         </div>
         <div className="flex flex-col justify-center gap-4 p-7 lg:p-12">
-          <p className="eyebrow">Destacada · recién incorporada</p>
+          {label && <p className="eyebrow">{label}</p>}
           <h2 className="heading">{p.title}</h2>
           <p className="text-muted">
             {PROPERTY_TYPES[p.property_type]} en {OPERATIONS[p.operation].toLowerCase()} · {p.comuna}

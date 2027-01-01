@@ -38,3 +38,9 @@ curl -X POST "$NEXT_PUBLIC_SUPABASE_URL/auth/v1/signup" \
   -H "Content-Type: application/json" \
   -d '{"email":"prueba@example.com","password":"una-clave-larga-123"}'
 ```
+
+## Editor del sitio
+
+Ejecuta también `supabase/03-editor.sql`. Luego entra a `/admin/sitio`: guarda un borrador,
+revísalo en "Vista previa" y presiona "Publicar". La vista previa muestra lo último guardado.
+Los datos de contacto y el nombre definidos en el editor reemplazan a los de `.env.local`.

@@ -5,15 +5,9 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Logo from "@/components/site/Logo";
-import { CONTACT_EMAIL, FACEBOOK_URL, INSTAGRAM_URL, PHONE, whatsappContactUrl } from "@/lib/social";
+import type { SiteContent } from "@/lib/content/schema";
+import { whatsappContactUrl } from "@/lib/social";
 import { CURRENCIES, OPERATIONS, PROPERTY_TYPES } from "@/lib/types";
-
-const LINKS = [
-  ["Propiedades", "/#propiedades"],
-  ["Destacadas", "/#destacadas"],
-  ["Nosotros", "/#nosotros"],
-  ["Contacto", "/#contacto"],
-] as const;
 
 /** Filtra el catálogo por la moneda en que está publicado cada precio (no convierte). */
 function CurrencySwitch() {
@@ -46,8 +40,10 @@ function CurrencySwitch() {
   );
 }
 
-export default function Navbar() {
-  const isHome = usePathname() === "/";
+export default function Navbar({ brand, menu, contact }: Pick<SiteContent, "brand" | "menu" | "contact">) {
+  const { whatsapp: PHONE, email: CONTACT_EMAIL, instagram: INSTAGRAM_URL, facebook: FACEBOOK_URL } = contact;
+  const path = usePathname();
+  const isHome = path === "/" || path === "/admin/vista-previa";
   const [scrolled, setScrolled] = useState(false);
   const drawer = useRef<HTMLDialogElement>(null);
   const close = () => drawer.current?.close();
@@ -70,13 +66,13 @@ export default function Navbar() {
     >
       <div className="shell flex h-18 items-center justify-between gap-3">
         <Link href="/" aria-label="Inicio" className="min-w-0">
-          <Logo />
+          <Logo {...brand} />
         </Link>
 
         <nav className="hidden gap-8 text-sm font-medium lg:flex">
-          {LINKS.map(([text, href]) => (
-            <Link key={href} href={href} className="border-b border-transparent py-1 transition hover:border-current">
-              {text}
+          {menu.map(({ label, href }) => (
+            <Link key={label + href} href={href} className="border-b border-transparent py-1 transition hover:border-current">
+              {label}
             </Link>
           ))}
         </nav>
@@ -97,16 +93,16 @@ export default function Navbar() {
       >
         <div className="flex h-full flex-col gap-8 overflow-y-auto p-7">
           <div className="flex items-center justify-between">
-            <Logo />
+            <Logo {...brand} />
             <button type="button" onClick={close} aria-label="Cerrar menú" className="cursor-pointer p-2">
               <X strokeWidth={1.5} />
             </button>
           </div>
 
           <nav className="flex flex-col divide-y divide-line">
-            {LINKS.map(([text, href]) => (
-              <Link key={href} href={href} className="py-3 font-serif text-3xl transition-colors hover:text-bronze">
-                {text}
+            {menu.map(({ label, href }) => (
+              <Link key={label + href} href={href} className="py-3 font-serif text-3xl transition-colors hover:text-bronze">
+                {label}
               </Link>
             ))}
           </nav>
@@ -140,7 +136,7 @@ export default function Navbar() {
               {FACEBOOK_URL && <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">Facebook</a>}
             </div>
             {PHONE && (
-              <a href={whatsappContactUrl("Hola, quiero más información.")} target="_blank" rel="noopener noreferrer" className="btn w-full">
+              <a href={whatsappContactUrl(PHONE, "Hola, quiero más información.")} target="_blank" rel="noopener noreferrer" className="btn w-full">
                 Escribir por WhatsApp
               </a>
             )}
