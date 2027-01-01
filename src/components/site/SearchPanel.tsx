@@ -12,14 +12,14 @@ export default function SearchPanel({ filters, comunas }: { filters: SearchFilte
 
   return (
     <div className="shell relative z-10 -mt-12 lg:-mt-20">
-      <div className="hidden rounded-3xl border border-white/60 bg-white/85 p-3 shadow-2xl shadow-night/15 backdrop-blur-xl lg:block">
+      <div className="hidden rounded-3xl border border-white/60 bg-surface/85 p-3 shadow-2xl shadow-night/15 backdrop-blur-xl lg:block">
         <Filters filters={filters} comunas={comunas} />
       </div>
 
       <button
         type="button"
         onClick={() => dialog.current?.showModal()}
-        className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-line bg-white py-4 font-semibold shadow-xl shadow-night/15 lg:hidden"
+        className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-line bg-surface py-4 font-semibold shadow-xl shadow-night/15 lg:hidden"
       >
         <SlidersHorizontal className="h-4 w-4 text-bronze" />
         Filtrar propiedades

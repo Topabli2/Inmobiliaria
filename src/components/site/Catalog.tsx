@@ -9,7 +9,7 @@ import type { Property } from "@/lib/types";
 const KEY = "favoritas";
 
 /** Grilla de resultados. Las favoritas se guardan solo en el navegador de cada visitante. */
-export default function Catalog({ properties }: { properties: Property[] }) {
+export default function Catalog({ properties, uf }: { properties: Property[]; uf: number | null }) {
   const [favorites, setFavorites] = useState<string[]>([]);
   const [onlyFavorites, setOnlyFavorites] = useState(false);
 
@@ -42,7 +42,7 @@ export default function Catalog({ properties }: { properties: Property[] }) {
       </div>
 
       {visible.length === 0 ? (
-        <div className="rounded-2xl border border-line bg-white px-6 py-16 text-center">
+        <div className="rounded-2xl border border-line bg-surface px-6 py-16 text-center">
           <p className="font-serif text-3xl">{onlyFavorites ? "Aún no tienes favoritas aquí" : "No encontramos propiedades"}</p>
           <p className="mt-2 text-sm text-muted">
             {onlyFavorites ? "Toca el corazón de una propiedad para guardarla." : "Prueba con otros filtros."}
@@ -59,6 +59,7 @@ export default function Catalog({ properties }: { properties: Property[] }) {
             <PropertyCard
               key={property.id}
               property={property}
+              uf={uf}
               favorite={favorites.includes(property.id)}
               onToggleFavorite={() => toggle(property.id)}
             />

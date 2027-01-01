@@ -1,13 +1,14 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { formatPrice, imageUrl } from "@/lib/format";
+import Price from "@/components/Price";
+import { imageUrl } from "@/lib/format";
 import { OPERATIONS, PROPERTY_TYPES, type Property } from "@/lib/types";
 
 /** Pieza editorial con una propiedad destacada. */
-export default function Featured({ property: p, id, label }: { property: Property; id: string; label: string }) {
+export default function Featured({ property: p, id, label, uf }: { property: Property; id: string; label: string; uf: number | null }) {
   return (
     <section id={id} className="shell py-10">
-      <Link href={`/propiedades/${p.id}`} className="group grid overflow-hidden rounded-3xl border border-line bg-white lg:grid-cols-[1.4fr_1fr]">
+      <Link href={`/propiedades/${p.id}`} className="group grid overflow-hidden rounded-3xl border border-line bg-surface lg:grid-cols-[1.4fr_1fr]">
         <div className="aspect-[4/3] overflow-hidden bg-forest lg:aspect-auto lg:min-h-[30rem]">
           {p.images[0] && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -20,7 +21,9 @@ export default function Featured({ property: p, id, label }: { property: Propert
           <p className="text-muted">
             {PROPERTY_TYPES[p.property_type]} en {OPERATIONS[p.operation].toLowerCase()} · {p.comuna}
           </p>
-          <p className="font-serif text-4xl text-forest">{formatPrice(p.price, p.currency)}</p>
+          <p className="text-brand font-serif text-4xl">
+            <Price price={p.price} currency={p.currency} uf={uf} />
+          </p>
           <span className="mt-2 flex items-center gap-2 text-sm font-semibold">
             Ver propiedad
             <ArrowRight className="h-4 w-4 transition duration-500 ease-lux group-hover:translate-x-2" />

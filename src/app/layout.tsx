@@ -12,9 +12,15 @@ export const metadata: Metadata = {
   description: "Propiedades en venta y arriendo.",
 };
 
+const PREFERENCES = `try{var d=document.documentElement,t=localStorage.getItem("theme"),c=localStorage.getItem("currency");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dark");if(c==="CLP"||c==="UF")d.dataset.cur=c}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-CL" data-scroll-behavior="smooth">
+    <html lang="es-CL" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        {/* Antes de pintar: aplica el modo y la moneda que eligió el visitante. */}
+        <script dangerouslySetInnerHTML={{ __html: PREFERENCES }} />
+      </head>
       <body className="min-h-screen bg-paper font-sans text-ink antialiased">{children}</body>
     </html>
   );

@@ -44,7 +44,7 @@ export default function RichTextEditor({ initial, onChange }: { initial: string;
   ] as const;
 
   return (
-    <div className="overflow-hidden rounded-lg border border-line bg-white focus-within:border-forest">
+    <div className="overflow-hidden rounded-lg border border-line bg-surface focus-within:border-forest">
       <div className="flex flex-wrap gap-1 border-b border-line bg-paper p-2">
         {buttons.map(([key, label, run]) => (
           <button

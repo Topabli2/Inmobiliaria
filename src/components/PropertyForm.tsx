@@ -177,7 +177,7 @@ export default function PropertyForm({ property }: { property?: Property }) {
   const area = { type: "number", min: 0, step: "any" } as const;
 
   return (
-    <form onSubmit={onSubmit} className="max-w-3xl space-y-6 rounded-2xl border border-line bg-white p-4 sm:p-6">
+    <form onSubmit={onSubmit} className="max-w-3xl space-y-6 rounded-2xl border border-line bg-surface p-4 sm:p-6">
       {input("title", "Título", { required: true, minLength: 3, maxLength: 150 })}
       <div className="label">
         Descripción

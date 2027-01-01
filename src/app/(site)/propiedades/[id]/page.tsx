@@ -3,8 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import Gallery from "@/components/Gallery";
+import Price from "@/components/Price";
 import ShareButtons from "@/components/ShareButtons";
 import { getPublishedContent } from "@/lib/content/get";
+import { getUf } from "@/lib/uf";
 import { toSafeHtml } from "@/lib/description";
 import { SITE_URL, formatNumber, formatPrice, imageUrl, videoUrl, whatsappUrl } from "@/lib/format";
 import { createPublicClient } from "@/lib/supabase/public";
@@ -71,7 +73,9 @@ export default async function PropertyPage({ params }: Props) {
               {PROPERTY_TYPES[p.property_type]} en {OPERATIONS[p.operation].toLowerCase()}
             </p>
             <h1 className="heading mt-3">{p.title}</h1>
-            <p className="mt-4 font-serif text-4xl text-forest">{formatPrice(p.price, p.currency)}</p>
+            <p className="text-brand mt-4 font-serif text-4xl">
+              <Price price={p.price} currency={p.currency} uf={(await getUf())?.value ?? null} />
+            </p>
           </section>
 
           {p.videos?.length > 0 && (
@@ -95,7 +99,7 @@ export default async function PropertyPage({ params }: Props) {
           {features.length > 0 && (
             <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {features.map(([label, value]) => (
-                <div key={label} className="rounded-xl border border-line bg-white p-3">
+                <div key={label} className="rounded-xl border border-line bg-surface p-3">
                   <dt className="text-xs text-muted">{label}</dt>
                   <dd className="font-serif text-2xl">{value}</dd>
                 </div>
@@ -125,7 +129,7 @@ export default async function PropertyPage({ params }: Props) {
         </div>
 
         {/* Fijo abajo en celular, columna lateral en escritorio */}
-        <aside className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-white p-3 lg:sticky lg:top-24 lg:self-start lg:rounded-2xl lg:border lg:p-5">
+        <aside className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-surface p-3 lg:sticky lg:top-24 lg:self-start lg:rounded-2xl lg:border lg:p-5">
           <a
             href={whatsappUrl(p.contact_phone || contact.whatsapp, p.title, p.id)}
             target="_blank"

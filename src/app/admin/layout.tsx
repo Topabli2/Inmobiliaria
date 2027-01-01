@@ -7,7 +7,7 @@ export default async function AdminShell({ children }: { children: React.ReactNo
 
   return (
     <>
-      <header className="border-b border-line bg-white">
+      <header className="border-b border-line bg-surface">
         <div className="shell !max-w-5xl py-3">
           <Link href="/" className="inline-block">
             <Logo {...brand} />

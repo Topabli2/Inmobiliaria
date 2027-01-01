@@ -16,7 +16,7 @@ export default async function DashboardPage() {
   return (
     <ul className="space-y-3">
       {properties.map((p) => (
-        <li key={p.id} className="rounded-2xl border border-line bg-white p-3 md:flex md:items-center md:gap-4">
+        <li key={p.id} className="rounded-2xl border border-line bg-surface p-3 md:flex md:items-center md:gap-4">
           <div className="flex min-w-0 flex-1 gap-3">
             <div className="h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-line">
               {p.images[0] && (

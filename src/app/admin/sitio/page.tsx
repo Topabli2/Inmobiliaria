@@ -25,7 +25,7 @@ export default async function SiteEditorPage() {
         </Link>
       </div>
       {content.error ? (
-        <p role="alert" className="rounded-xl border border-line bg-white p-5">
+        <p role="alert" className="rounded-xl border border-line bg-surface p-5">
           No se pudo leer el contenido. ¿Ejecutaste <code>03-editor.sql</code> en Supabase? Detalle: {content.error.message}
         </p>
       ) : (

@@ -10,12 +10,12 @@ export default function SiteFrame({ content, children }: { content: SiteContent;
   const colors = {
     "--color-forest": theme.primary,
     "--color-bronze": theme.accent,
-    "--color-paper": theme.background,
+    "--site-paper": theme.background,
     "--color-night": theme.dark,
   } as React.CSSProperties;
 
   return (
-    <div style={colors} className="min-h-screen bg-paper">
+    <div data-site style={colors} className="min-h-screen bg-paper">
       <Suspense>
         <Navbar brand={content.brand} menu={content.menu} contact={content.contact} />
       </Suspense>

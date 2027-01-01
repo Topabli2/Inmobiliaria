@@ -35,7 +35,7 @@ export type Block = {
 export type SiteContent = {
   brand: { name: string; logo: string };
   theme: { primary: string; accent: string; background: string; dark: string };
-  hero: { title: string; highlight: string; subtitle: string; image: string };
+  hero: { title: string; highlight: string; subtitle: string; image: string; video: string };
   menu: { label: string; href: string }[];
   contact: { whatsapp: string; email: string; instagram: string; facebook: string };
   newsletter: string;
@@ -76,6 +76,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     highlight: "sur del mundo",
     subtitle: "Casas, departamentos, parcelas y espacios comerciales en venta y arriendo.",
     image: process.env.NEXT_PUBLIC_HERO_IMAGE || "",
+    video: "",
   },
   menu: [
     { label: "Propiedades", href: "/#propiedades" },
@@ -183,6 +184,7 @@ export function normalizeContent(input: unknown): SiteContent {
       highlight: str(hero.highlight, d.hero.highlight, 80),
       subtitle: str(hero.subtitle, d.hero.subtitle, 300),
       image: image(hero.image ?? d.hero.image),
+      video: image(hero.video),
     },
     menu: list(raw.menu ?? d.menu, 8)
       .map((item) => ({ label: str(obj(item).label, "", 40), href: safeLink(obj(item).href) }))

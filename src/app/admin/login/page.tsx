@@ -30,7 +30,7 @@ export default function LoginPage() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mx-auto mt-10 max-w-sm space-y-4 rounded-2xl border border-line bg-white p-6">
+    <form onSubmit={onSubmit} className="mx-auto mt-10 max-w-sm space-y-4 rounded-2xl border border-line bg-surface p-6">
       <h1 className="text-xl font-semibold">Administración</h1>
       <label className="label">
         Email

@@ -2,43 +2,14 @@
 
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import CurrencySwitch from "@/components/site/CurrencySwitch";
 import Logo from "@/components/site/Logo";
+import ThemeToggle from "@/components/site/ThemeToggle";
 import type { SiteContent } from "@/lib/content/schema";
 import { whatsappContactUrl } from "@/lib/social";
-import { CURRENCIES, OPERATIONS, PROPERTY_TYPES } from "@/lib/types";
-
-/** Filtra el catálogo por la moneda en que está publicado cada precio (no convierte). */
-function CurrencySwitch() {
-  const params = useSearchParams();
-  const active = usePathname() === "/" ? params.get("moneda") : null;
-
-  function href(currency: string) {
-    const next = new URLSearchParams(params.toString());
-    // Mínimo y máximo dependen de la moneda, así que se limpian al cambiarla.
-    next.delete("min");
-    next.delete("max");
-    if (active === currency) next.delete("moneda");
-    else next.set("moneda", currency);
-    return `/?${next}#propiedades`;
-  }
-
-  return (
-    <div role="group" aria-label="Mostrar precios publicados en" className="flex rounded-full border border-current/30 p-0.5 text-xs font-semibold">
-      {Object.keys(CURRENCIES).map((currency) => (
-        <Link
-          key={currency}
-          href={href(currency)}
-          aria-current={active === currency || undefined}
-          className="rounded-full px-2.5 py-1 transition aria-[current]:bg-bronze aria-[current]:text-white"
-        >
-          {currency}
-        </Link>
-      ))}
-    </div>
-  );
-}
+import { OPERATIONS, PROPERTY_TYPES } from "@/lib/types";
 
 export default function Navbar({ brand, menu, contact }: Pick<SiteContent, "brand" | "menu" | "contact">) {
   const { whatsapp: PHONE, email: CONTACT_EMAIL, instagram: INSTAGRAM_URL, facebook: FACEBOOK_URL } = contact;
@@ -56,7 +27,7 @@ export default function Navbar({ brand, menu, contact }: Pick<SiteContent, "bran
   }, []);
 
   const transparent = isHome && !scrolled;
-  const chip = "rounded-full border border-line bg-white px-4 py-2 text-sm transition hover:border-forest hover:text-forest";
+  const chip = "rounded-full border border-line bg-surface px-4 py-2 text-sm transition hover:border-forest hover:text-forest";
 
   return (
     <header
@@ -77,8 +48,9 @@ export default function Navbar({ brand, menu, contact }: Pick<SiteContent, "bran
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-3">
           <CurrencySwitch />
+          <ThemeToggle />
           <button type="button" onClick={() => drawer.current?.showModal()} aria-label="Abrir menú" className="cursor-pointer p-2">
             <Menu className="h-6 w-6" strokeWidth={1.5} />
           </button>

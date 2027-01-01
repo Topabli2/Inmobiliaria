@@ -85,6 +85,44 @@ export function ImageField({
   );
 }
 
+export function VideoField({ label, value, onChange }: { label: string; value: string; onChange: (path: string) => void }) {
+  const [busy, setBusy] = useState(false);
+
+  async function pick(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    if (!["video/mp4", "video/webm"].includes(file.type) || file.size > 50 * 1024 * 1024) {
+      return alert("El video debe ser MP4 o WebM y pesar máximo 50 MB.");
+    }
+    setBusy(true);
+    try {
+      onChange(await upload(file, true));
+    } catch (err) {
+      alert(`No se pudo subir el video: ${(err as Error).message}`);
+    }
+    setBusy(false);
+  }
+
+  return (
+    <div className="label">
+      {label}
+      {value && <video src={siteImage(value)} controls muted preload="metadata" className="aspect-video w-full max-w-md rounded-lg bg-black" />}
+      <div className="flex flex-wrap items-center gap-3">
+        <label className="btn-secondary text-ink">
+          {busy ? "Subiendo…" : value ? "Cambiar video" : "Subir video"}
+          <input type="file" accept="video/mp4,video/webm" onChange={pick} disabled={busy} className="sr-only" />
+        </label>
+        {value && (
+          <button type="button" onClick={() => onChange("")} className="text-sm text-red-700 underline">
+            Quitar
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function move<T>(list: T[], index: number, step: number) {
   const target = index + step;
   if (target < 0 || target >= list.length) return list;

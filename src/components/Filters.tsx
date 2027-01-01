@@ -11,7 +11,7 @@ const control =
 
 function Cell({ icon: Icon, label, children }: { icon: LucideIcon; label: string; children: React.ReactNode }) {
   return (
-    <label className="flex min-w-0 flex-col gap-1.5 rounded-xl border border-line bg-white px-4 py-3 focus-within:border-forest lg:rounded-none lg:border-0 lg:bg-transparent lg:focus-within:bg-white">
+    <label className="flex min-w-0 flex-col gap-1.5 rounded-xl border border-line bg-surface px-4 py-3 focus-within:border-forest lg:rounded-none lg:border-0 lg:bg-transparent lg:focus-within:bg-surface">
       <span className="flex items-center gap-1.5 text-[0.65rem] font-semibold tracking-[0.18em] text-muted uppercase">
         <Icon className="h-3.5 w-3.5 text-bronze" strokeWidth={1.75} />
         {label}
@@ -56,9 +56,8 @@ export default function Filters({ filters, comunas }: { filters: SearchFilters; 
             ))}
           </select>
         </Cell>
-        <Cell icon={Coins} label="Moneda">
-          <select name="moneda" defaultValue={filters.moneda} className={control}>
-            <option value="">Todas</option>
+        <Cell icon={Coins} label="Rango en">
+          <select name="moneda" defaultValue={filters.moneda || "CLP"} className={control}>
             {options(CURRENCIES)}
           </select>
         </Cell>
@@ -71,7 +70,7 @@ export default function Filters({ filters, comunas }: { filters: SearchFilters; 
       </div>
 
       <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:border-t lg:border-line lg:pt-3">
-        <label className="flex flex-1 items-center gap-2 rounded-full border border-line bg-white px-4 py-2.5">
+        <label className="flex flex-1 items-center gap-2 rounded-full border border-line bg-surface px-4 py-2.5">
           <Search className="h-4 w-4 shrink-0 text-muted" />
           <input name="q" aria-label="Palabra clave" defaultValue={filters.q} placeholder="Título, sector o palabra clave" className={control} />
         </label>

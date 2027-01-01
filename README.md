@@ -44,3 +44,8 @@ curl -X POST "$NEXT_PUBLIC_SUPABASE_URL/auth/v1/signup" \
 Ejecuta también `supabase/03-editor.sql`. Luego entra a `/admin/sitio`: guarda un borrador,
 revísalo en "Vista previa" y presiona "Publicar". La vista previa muestra lo último guardado.
 Los datos de contacto y el nombre definidos en el editor reemplazan a los de `.env.local`.
+
+## Video de portada y valor de la UF
+
+- Ejecuta `supabase/04-video-portada.sql` para permitir videos en la portada.
+- La UF se consulta en mindicador.cl cada hora. Como respaldo puedes definir `UF_VALOR` en `.env.local`.

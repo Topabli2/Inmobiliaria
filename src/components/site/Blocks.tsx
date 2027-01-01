@@ -8,7 +8,7 @@ import { imageUrl } from "@/lib/format";
 import { whatsappContactUrl } from "@/lib/social";
 import { PROPERTY_TYPES, type Property, type PropertyType } from "@/lib/types";
 
-type Props = { block: Block; published: Property[]; results: Property[]; phone: string };
+type Props = { block: Block; published: Property[]; results: Property[]; phone: string; uf: number | null };
 
 function Heading({ block }: { block: Block }) {
   if (!block.eyebrow && !block.title) return null;
@@ -27,7 +27,7 @@ function youtubeId(url: string) {
   return url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/)?.[1];
 }
 
-export default function BlockView({ block, published, results, phone }: Props) {
+export default function BlockView({ block, published, results, phone, uf }: Props) {
   const section = "shell py-16 lg:py-24";
 
   switch (block.type) {
@@ -35,7 +35,7 @@ export default function BlockView({ block, published, results, phone }: Props) {
       return (
         <section id={block.id} className={section}>
           <Heading block={block} />
-          <Catalog properties={results} />
+          <Catalog properties={results} uf={uf} />
         </section>
       );
 
@@ -60,7 +60,7 @@ export default function BlockView({ block, published, results, phone }: Props) {
       // La elegida; si no hay (o ya no está publicada), la más reciente con foto.
       const property =
         published.find((p) => p.id === block.propertyId) ?? published.find((p) => p.images.length > 0) ?? published[0];
-      return property ? <Featured id={block.id} label={block.eyebrow} property={property} /> : null;
+      return property ? <Featured uf={uf} id={block.id} label={block.eyebrow} property={property} /> : null;
     }
 
     case "texto":
@@ -118,7 +118,7 @@ export default function BlockView({ block, published, results, phone }: Props) {
 
     case "pilares":
       return (
-        <section id={block.id} className="border-y border-line bg-white py-16 lg:py-24">
+        <section id={block.id} className="border-y border-line bg-surface py-16 lg:py-24">
           <div className="shell">
             <Heading block={block} />
             <ol className="grid gap-10 md:grid-cols-3">

@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { discardDraft, saveContent } from "@/app/admin/sitio/actions";
 import BlockForm from "@/components/editor/BlockForm";
-import { ImageField, move, Text } from "@/components/editor/fields";
+import { ImageField, move, Text, VideoField } from "@/components/editor/fields";
 import { BLOCK_TYPES, newBlock, type Block, type BlockType, type SiteContent } from "@/lib/content/schema";
 
 const TABS = ["Secciones", "Portada", "Marca y colores", "Menú", "Contacto"] as const;
@@ -59,6 +59,22 @@ export default function SiteEditor({ initial, properties }: { initial: SiteConte
     });
   }
 
+  // La pestaña se abre en el mismo clic (si no, el navegador la bloquea) y luego se carga el borrador ya guardado.
+  function preview() {
+    const tab = window.open("", "_blank");
+    startTransition(async () => {
+      const result = await saveContent(content, false);
+      if (result.error) {
+        tab?.close();
+        return setStatus(`Error: ${result.error}`);
+      }
+      setDirty(false);
+      setStatus("Borrador guardado ✓");
+      if (tab) tab.location.href = "/admin/vista-previa";
+      else window.location.href = "/admin/vista-previa";
+    });
+  }
+
   function discard() {
     if (!confirm("Se perderán los cambios no publicados. ¿Continuar?")) return;
     startTransition(async () => {
@@ -71,7 +87,7 @@ export default function SiteEditor({ initial, properties }: { initial: SiteConte
   }
 
   const targets = content.blocks.map((b) => [`/#${b.id}`, b.title || BLOCK_TYPES[b.type]] as const);
-  const card = "rounded-2xl border border-line bg-white p-4 sm:p-5";
+  const card = "rounded-2xl border border-line bg-surface p-4 sm:p-5";
 
   return (
     <div className="pb-32">
@@ -145,6 +161,7 @@ export default function SiteEditor({ initial, properties }: { initial: SiteConte
           <Text label="Final del título en cursiva" value={content.hero.highlight} onChange={(highlight) => group("hero", { highlight })} />
           <Text label="Subtítulo" value={content.hero.subtitle} onChange={(subtitle) => group("hero", { subtitle })} multiline />
           <ImageField label="Foto de portada (vacía = la de tu propiedad más reciente)" value={content.hero.image} onChange={(image) => group("hero", { image })} />
+          <VideoField label="Video de portada (opcional; si lo subes, reemplaza a la foto)" value={content.hero.video} onChange={(video) => group("hero", { video })} />
         </div>
       )}
 
@@ -156,7 +173,7 @@ export default function SiteEditor({ initial, properties }: { initial: SiteConte
             {(Object.keys(COLORS) as (keyof typeof COLORS)[]).map((key) => (
               <label key={key} className="label">
                 {COLORS[key]}
-                <input type="color" value={content.theme[key]} onChange={(e) => group("theme", { [key]: e.target.value })} className="h-11 w-full cursor-pointer rounded-lg border border-line bg-white p-1" />
+                <input type="color" value={content.theme[key]} onChange={(e) => group("theme", { [key]: e.target.value })} className="h-11 w-full cursor-pointer rounded-lg border border-line bg-surface p-1" />
               </label>
             ))}
           </div>
@@ -208,14 +225,14 @@ export default function SiteEditor({ initial, properties }: { initial: SiteConte
         </div>
       )}
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/95 p-3 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/95 p-3 backdrop-blur">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-end gap-2">
           <p role="status" className="mr-auto text-sm text-muted">
             {pending ? "Guardando…" : status || (dirty ? "Cambios sin guardar" : "")}
           </p>
           <button type="button" onClick={discard} disabled={pending} className="btn-secondary">Descartar</button>
           <button type="button" onClick={() => save(false)} disabled={pending} className="btn-secondary">Guardar borrador</button>
-          <a href="/admin/vista-previa" target="_blank" className="btn-secondary">Vista previa</a>
+          <button type="button" onClick={preview} disabled={pending} className="btn-secondary">Vista previa</button>
           <button type="button" onClick={() => save(true)} disabled={pending} className="btn">Publicar</button>
         </div>
       </div>

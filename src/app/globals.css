@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-paper: #f9f8f6;
@@ -8,6 +9,7 @@
   --color-forest: #1b3b2b;
   --color-bronze: #9a6b42;
   --color-night: #141615;
+  --color-surface: #ffffff;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
@@ -26,14 +28,14 @@
 
 @layer components {
   .field {
-    @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-base transition focus:border-forest focus:outline-none;
+    @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-base transition focus:border-forest focus:outline-none;
   }
   .label { @apply flex flex-col gap-1 text-sm font-medium text-muted; }
   .btn {
     @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-forest px-5 py-2.5 font-medium text-white transition duration-300 ease-lux hover:bg-night disabled:opacity-50;
   }
   .btn-secondary {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium transition duration-300 ease-lux hover:border-ink disabled:opacity-50;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium transition duration-300 ease-lux hover:border-ink disabled:opacity-50;
   }
   .eyebrow { @apply text-xs font-semibold tracking-[0.22em] text-bronze uppercase; }
   .heading { @apply font-serif text-4xl leading-[1.05] text-ink sm:text-5xl; }
@@ -52,7 +54,7 @@
 .drawer::backdrop { background: rgb(20 22 21 / 0.55); backdrop-filter: blur(3px); }
 
 /* Formato de las descripciones (editor y página pública) */
-.rich { color: #44423e; line-height: 1.7; }
+.rich { color: color-mix(in srgb, var(--color-ink) 82%, var(--color-paper)); line-height: 1.7; }
 .rich > * + * { margin-top: 0.75rem; }
 .rich p:empty { min-height: 1.5em; }
 .rich h2 { font-family: var(--font-serif); font-size: 1.75rem; line-height: 1.2; color: var(--color-ink); }
@@ -60,3 +62,37 @@
 .rich ul { list-style: disc; padding-left: 1.25rem; }
 .rich ol { list-style: decimal; padding-left: 1.25rem; }
 .rich blockquote { border-left: 3px solid var(--color-bronze); padding-left: 0.75rem; }
+
+/* Modo noche */
+.dark {
+  color-scheme: dark;
+  --color-paper: #101211;
+  --color-surface: #191c1a;
+  --color-ink: #f2f0eb;
+  --color-muted: #a5a29a;
+  --color-line: #2e322f;
+}
+/* Los colores elegidos en el editor; en modo noche el fondo pasa a oscuro. */
+[data-site] { --color-paper: var(--site-paper); }
+.dark [data-site] { --color-paper: #101211; }
+.text-brand { color: var(--color-forest); }
+.dark .text-brand { color: color-mix(in srgb, var(--color-forest) 30%, white); }
+.dark .btn { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18); }
+
+/* Precio publicado + equivalente */
+.price { display: flex; flex-direction: column; }
+.price > span:not([data-own]) {
+  order: 2; font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.6;
+  font-weight: 500; color: var(--color-muted);
+}
+html[data-cur="CLP"] .price > [data-c="UF"],
+html[data-cur="UF"] .price > [data-c="CLP"] {
+  order: 2; font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.6;
+  font-weight: 500; color: var(--color-muted);
+}
+html[data-cur="CLP"] .price > [data-c="CLP"],
+html[data-cur="UF"] .price > [data-c="UF"] {
+  order: 1; font: inherit; color: inherit;
+}
+html[data-cur="CLP"] [data-set-cur="CLP"],
+html[data-cur="UF"] [data-set-cur="UF"] { background: var(--color-bronze); color: #fff; }

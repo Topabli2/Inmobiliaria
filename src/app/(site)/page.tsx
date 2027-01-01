@@ -2,8 +2,10 @@ import type { SearchFilters } from "@/components/Filters";
 import HomeView from "@/components/site/HomeView";
 import { getPublishedContent } from "@/lib/content/get";
 import { parseAmount } from "@/lib/money";
+import { convert } from "@/lib/convert";
+import { getUf } from "@/lib/uf";
 import { createPublicClient } from "@/lib/supabase/public";
-import { CURRENCIES, OPERATIONS, PROPERTY_TYPES, type Property } from "@/lib/types";
+import { CURRENCIES, OPERATIONS, PROPERTY_TYPES, type Currency, type Property } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +30,19 @@ function parseFilters(params: RawParams): SearchFilters {
   };
 }
 
+/** El rango se compara en la moneda elegida (CLP por defecto), convirtiendo cada precio. */
+function filterByPrice(properties: Property[], { min, max, moneda }: SearchFilters, uf: number | null) {
+  if (!min && !max) return properties;
+  const currency = (moneda || "CLP") as Currency;
+
+  return properties.filter((p) => {
+    // Sin valor de la UF no se puede convertir: solo se comparan las de la misma moneda.
+    if (!uf && p.currency !== currency) return false;
+    const price = convert(p.price, p.currency, currency, uf ?? 1);
+    return (!min || price >= Number(min)) && (!max || price <= Number(max));
+  });
+}
+
 export default async function HomePage({ searchParams }: { searchParams: Promise<RawParams> }) {
   const filters = parseFilters(await searchParams);
   const supabase = createPublicClient();
@@ -44,15 +59,11 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   if (filters.operacion) query = query.eq("operation", filters.operacion);
   if (filters.tipo) query = query.eq("property_type", filters.tipo);
   if (filters.comuna) query = query.eq("comuna", filters.comuna);
-  // Un rango de precio solo tiene sentido dentro de una misma moneda (CLP por defecto).
-  if (filters.moneda || filters.min || filters.max) query = query.eq("currency", filters.moneda || "CLP");
-  if (filters.min) query = query.gte("price", Number(filters.min));
-  if (filters.max) query = query.lte("price", Number(filters.max));
-
   // "published" alimenta portada, categorías, destacada y comunas; "query" son los resultados filtrados.
-  const [{ data, error }, overview] = await Promise.all([
+  const [{ data, error }, overview, uf] = await Promise.all([
     query,
     supabase.from("properties").select("*").eq("status", "publicada").order("created_at", { ascending: false }),
+    getUf(),
   ]);
   if (error) throw new Error(error.message);
   if (overview.error) throw new Error(overview.error.message);
@@ -61,7 +72,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     <HomeView
       content={await getPublishedContent()}
       published={overview.data as Property[]}
-      results={data as Property[]}
+      results={filterByPrice(data as Property[], filters, uf?.value ?? null)}
+      uf={uf}
       filters={filters}
     />
   );
