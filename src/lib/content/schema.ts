@@ -69,7 +69,7 @@ export function newBlock(type: BlockType, id: string, fields: Partial<Block> = {
 
 /** Contenido inicial: el sitio se ve igual que antes hasta que publiques cambios. */
 export const DEFAULT_CONTENT: SiteContent = {
-  brand: { name: process.env.NEXT_PUBLIC_SITE_NAME || "Austral Propiedades", logo: "" },
+  brand: { name: process.env.NEXT_PUBLIC_SITE_NAME || "Gaver Corredores de propiedades", logo: "" },
   theme: { primary: "#1b3b2b", accent: "#9a6b42", background: "#f9f8f6", dark: "#141615" },
   hero: {
     title: "Propiedades con carácter en el",
