@@ -105,7 +105,7 @@ export const DEFAULT_CONTENT: SiteContent = {
       ],
     }),
     newBlock("banner", "contacto", {
-      title: "¿Quieres vender o arrendar tu propiedad?",
+      title: "¿Quieres vender, arrendar o comprar?",
       text: "Conversemos y coordinemos una tasación.",
       buttonText: "Solicitar tasación",
     }),
