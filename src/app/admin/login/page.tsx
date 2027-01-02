@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
@@ -56,6 +57,9 @@ export default function LoginPage() {
       <button className="btn w-full" disabled={loading}>
         {loading ? "Entrando…" : "Entrar"}
       </button>
+      <Link href="/admin/recuperar" className="block text-center text-sm text-muted underline">
+        ¿Olvidaste tu contraseña?
+      </Link>
     </form>
   );
 }

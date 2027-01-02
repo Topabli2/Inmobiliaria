@@ -12,10 +12,10 @@ const KEY = "admin-last-activity";
  * un formulario largo), avisa al servidor para que no la cierre.
  */
 export default function IdleLogout() {
-  const isLogin = usePathname() === "/admin/login";
+  const isPublic = ["/admin/login", "/admin/recuperar", "/admin/clave"].includes(usePathname());
 
   useEffect(() => {
-    if (isLogin) return;
+    if (isPublic) return;
     let lastPing = Date.now();
 
     // Compartido entre pestañas.
@@ -47,7 +47,7 @@ export default function IdleLogout() {
       events.forEach((name) => window.removeEventListener(name, onActivity));
       clearInterval(timer);
     };
-  }, [isLogin]);
+  }, [isPublic]);
 
   return null;
 }
