@@ -136,7 +136,7 @@ export default function BlockView({ block, published, results, phone, uf }: Prop
 
     case "banner": {
       // Sin link propio, el botón abre WhatsApp.
-      const href = block.buttonLink || whatsappContactUrl(phone, `Hola, escribo por: ${block.title}`);
+      const href = block.buttonLink || whatsappContactUrl(phone, "Hola! quisiera su asesoría por favor.");
       return (
         <section id={block.id} className="shell py-16">
           <div className="flex flex-col items-start justify-between gap-8 rounded-3xl bg-forest p-8 text-white sm:p-12 lg:flex-row lg:items-center">
