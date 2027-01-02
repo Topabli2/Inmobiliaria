@@ -49,3 +49,8 @@ Los datos de contacto y el nombre definidos en el editor reemplazan a los de `.e
 
 - Ejecuta `supabase/04-video-portada.sql` para permitir videos en la portada.
 - La UF se consulta en mindicador.cl cada hora. Como respaldo puedes definir `UF_VALOR` en `.env.local`.
+
+## Roles y sesiones
+
+- Ejecuta `supabase/05-tipos-y-roles.sql` (con tu correo) para marcar al administrador. Las demás cuentas son agentes.
+- La sesión se cierra tras 30 minutos sin actividad o 12 horas desde el ingreso (`src/lib/session-policy.ts`).

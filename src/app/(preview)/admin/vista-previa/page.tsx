@@ -3,13 +3,13 @@ import HomeView from "@/components/site/HomeView";
 import SiteFrame from "@/components/site/SiteFrame";
 import { normalizeContent } from "@/lib/content/schema";
 import { getUf } from "@/lib/uf";
-import { requireAdmin } from "@/lib/supabase/server";
+import { requireSiteAdmin } from "@/lib/supabase/server";
 import type { Property } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Vista previa", robots: { index: false } };
 
 export default async function PreviewPage() {
-  const supabase = await requireAdmin();
+  const supabase = await requireSiteAdmin();
   const [content, properties, uf] = await Promise.all([
     supabase.from("site_content").select("id, content"),
     supabase.from("properties").select("*").eq("status", "publicada").order("created_at", { ascending: false }),

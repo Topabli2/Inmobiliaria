@@ -1,13 +1,16 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
   const router = useRouter();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [expired, setExpired] = useState(false);
+
+  useEffect(() => setExpired(new URLSearchParams(window.location.search).has("expirada")), []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -32,6 +35,11 @@ export default function LoginPage() {
   return (
     <form onSubmit={onSubmit} className="mx-auto mt-10 max-w-sm space-y-4 rounded-2xl border border-line bg-surface p-6">
       <h1 className="text-xl font-semibold">Administración</h1>
+      {expired && (
+        <p role="status" className="text-sm text-muted">
+          Tu sesión se cerró por seguridad. Vuelve a ingresar.
+        </p>
+      )}
       <label className="label">
         Email
         <input name="email" type="email" required autoComplete="email" className="field" />

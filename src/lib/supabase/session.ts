@@ -1,5 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { isSiteAdmin } from "@/lib/roles";
+import { ACTIVITY_COOKIE, activityCookieOptions, checkSession } from "@/lib/session-policy";
 
 /** Refresca la sesión y protege las rutas /admin. */
 export async function updateSession(request: NextRequest) {
@@ -26,16 +28,35 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const isLogin = request.nextUrl.pathname === "/admin/login";
+  const path = request.nextUrl.pathname;
+  const isLogin = path === "/admin/login";
 
-  if ((!user && !isLogin) || (user && isLogin)) {
+  function redirectTo(pathname: string, search = "") {
     const url = request.nextUrl.clone();
-    url.pathname = user ? "/admin" : "/admin/login";
-    url.search = "";
-    const redirectResponse = NextResponse.redirect(url);
-    response.cookies.getAll().forEach((cookie) => redirectResponse.cookies.set(cookie));
-    return redirectResponse;
+    url.pathname = pathname;
+    url.search = search;
+    // 303 para que un formulario enviado no se reenvíe como POST a la otra página.
+    const redirect = NextResponse.redirect(url, request.method === "GET" ? 307 : 303);
+    response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
+    return redirect;
   }
 
-  return response;
+  if (!user) return isLogin ? response : redirectTo("/admin/login");
+
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+  const check = session && checkSession(session.access_token, user.last_sign_in_at, request.cookies.get(ACTIVITY_COOKIE)?.value);
+
+  if (!check || check.expired) {
+    await supabase.auth.signOut({ scope: "local" }); // borra las cookies de este navegador
+    const result = isLogin ? response : redirectTo("/admin/login", "?expirada=1");
+    result.cookies.delete(ACTIVITY_COOKIE);
+    return result;
+  }
+
+  const editorOnly = path.startsWith("/admin/sitio") || path.startsWith("/admin/vista-previa");
+  const result = isLogin || (editorOnly && !isSiteAdmin(user)) ? redirectTo("/admin") : response;
+  result.cookies.set(ACTIVITY_COOKIE, check.activity, activityCookieOptions);
+  return result;
 }

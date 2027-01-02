@@ -18,7 +18,7 @@ export type PropertyInput = {
   title: string;
   description: string;
   operation: Operation;
-  property_type: PropertyType;
+  property_types: PropertyType[];
   status: Status;
   price: number;
   currency: Currency;
@@ -51,3 +51,10 @@ export const VIDEO_TYPES: Record<string, string> = {
 };
 
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** "Casa · Comercial", en el orden de la lista de tipos. */
+export const typeNames = (types: PropertyType[] = []) =>
+  (Object.keys(PROPERTY_TYPES) as PropertyType[])
+    .filter((type) => types.includes(type))
+    .map((type) => PROPERTY_TYPES[type])
+    .join(" · ");

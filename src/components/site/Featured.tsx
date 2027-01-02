@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Price from "@/components/Price";
 import { imageUrl } from "@/lib/format";
-import { OPERATIONS, PROPERTY_TYPES, type Property } from "@/lib/types";
+import { OPERATIONS, typeNames, type Property } from "@/lib/types";
 
 /** Pieza editorial con una propiedad destacada. */
 export default function Featured({ property: p, id, label, uf }: { property: Property; id: string; label: string; uf: number | null }) {
@@ -19,7 +19,7 @@ export default function Featured({ property: p, id, label, uf }: { property: Pro
           {label && <p className="eyebrow">{label}</p>}
           <h2 className="heading">{p.title}</h2>
           <p className="text-muted">
-            {PROPERTY_TYPES[p.property_type]} en {OPERATIONS[p.operation].toLowerCase()} · {p.comuna}
+            {typeNames(p.property_types)} en {OPERATIONS[p.operation].toLowerCase()} · {p.comuna}
           </p>
           <p className="text-brand font-serif text-4xl">
             <Price price={p.price} currency={p.currency} uf={uf} />

@@ -119,7 +119,7 @@ export default function PropertyForm({ property }: { property?: Property }) {
         title: text("title"),
         description,
         operation: text("operation") as PropertyInput["operation"],
-        property_type: text("property_type") as PropertyInput["property_type"],
+        property_types: form.getAll("property_types") as PropertyInput["property_types"],
         status: text("status") as PropertyInput["status"],
         price: parseAmount(text("price")),
         currency: text("currency") as PropertyInput["currency"],
@@ -186,9 +186,29 @@ export default function PropertyForm({ property }: { property?: Property }) {
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <fieldset>
+        <legend className="mb-2 text-sm font-medium text-muted">Tipo (puedes elegir varios)</legend>
+        <div className="flex flex-wrap gap-2">
+          {Object.entries(PROPERTY_TYPES).map(([key, label]) => (
+            <label
+              key={key}
+              className="flex cursor-pointer items-center gap-2 rounded-full border border-line px-4 py-2 text-sm has-checked:border-forest has-checked:bg-forest has-checked:text-white"
+            >
+              <input
+                type="checkbox"
+                name="property_types"
+                value={key}
+                defaultChecked={property?.property_types?.includes(key as PropertyInput["property_types"][number])}
+                className="accent-bronze"
+              />
+              {label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="grid gap-4 sm:grid-cols-2">
         {select("operation", "Operación", OPERATIONS, property?.operation)}
-        {select("property_type", "Tipo", PROPERTY_TYPES, property?.property_type)}
         {select("status", "Estado", STATUSES, property?.status ?? "pausada")}
       </div>
 

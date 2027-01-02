@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { signOut } from "@/app/admin/actions";
+import { isSiteAdmin } from "@/lib/roles";
 import { requireAdmin } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Administración", robots: { index: false } };
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
-  await requireAdmin(); // Segunda barrera además del proxy.
+  const supabase = await requireAdmin(); // Segunda barrera además del proxy.
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   return (
     <>
@@ -18,9 +22,11 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           <Link href="/admin/nueva" className="btn text-sm">
             + Nueva
           </Link>
-          <Link href="/admin/sitio" className="btn-secondary">
-            Editor del sitio →
-          </Link>
+          {isSiteAdmin(user) && (
+            <Link href="/admin/sitio" className="btn-secondary">
+              Editor del sitio →
+            </Link>
+          )}
         </div>
         <form action={signOut}>
           <button className="btn-secondary">Salir</button>

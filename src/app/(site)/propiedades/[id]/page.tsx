@@ -10,7 +10,7 @@ import { getUf } from "@/lib/uf";
 import { toSafeHtml } from "@/lib/description";
 import { SITE_URL, formatNumber, formatPrice, imageUrl, videoUrl, whatsappUrl } from "@/lib/format";
 import { createPublicClient } from "@/lib/supabase/public";
-import { OPERATIONS, PROPERTY_TYPES, UUID_RE, type Property } from "@/lib/types";
+import { OPERATIONS, typeNames, UUID_RE, type Property } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -70,7 +70,7 @@ export default async function PropertyPage({ params }: Props) {
 
           <section>
             <p className="eyebrow">
-              {PROPERTY_TYPES[p.property_type]} en {OPERATIONS[p.operation].toLowerCase()}
+              {typeNames(p.property_types)} en {OPERATIONS[p.operation].toLowerCase()}
             </p>
             <h1 className="heading mt-3">{p.title}</h1>
             <p className="text-brand mt-4 font-serif text-4xl">
