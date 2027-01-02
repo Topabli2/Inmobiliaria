@@ -30,7 +30,7 @@ function clean(id: string, input: PropertyInput): PropertyInput {
     title: text(input.title, 150),
     description: text(input.description, 30000),
     operation: input.operation,
-    property_type: input.property_type,
+    property_types: [...new Set(input.property_types ?? [])].filter((type) => Object.hasOwn(PROPERTY_TYPES, type)),
     status: input.status,
     price: Number(input.price),
     currency: input.currency,
@@ -48,11 +48,11 @@ function clean(id: string, input: PropertyInput): PropertyInput {
   };
 
   if (data.title.length < 3) throw new Error("El título debe tener al menos 3 caracteres.");
+  if (data.property_types.length === 0) throw new Error("Elige al menos un tipo de propiedad.");
   if (!data.comuna) throw new Error("La comuna es obligatoria.");
   if (!(data.price > 0)) throw new Error("El precio debe ser mayor que 0.");
   if (
     !Object.hasOwn(OPERATIONS, data.operation) ||
-    !Object.hasOwn(PROPERTY_TYPES, data.property_type) ||
     !Object.hasOwn(STATUSES, data.status) ||
     !Object.hasOwn(CURRENCIES, data.currency)
   ) {

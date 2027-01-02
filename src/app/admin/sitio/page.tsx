@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteEditor from "@/components/editor/SiteEditor";
 import { normalizeContent } from "@/lib/content/schema";
-import { requireAdmin } from "@/lib/supabase/server";
+import { requireSiteAdmin } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Editor del sitio", robots: { index: false } };
 
 export default async function SiteEditorPage() {
-  const supabase = await requireAdmin();
+  const supabase = await requireSiteAdmin();
   const [content, properties] = await Promise.all([
     supabase.from("site_content").select("id, content"),
     supabase.from("properties").select("id, title").eq("status", "publicada").order("created_at", { ascending: false }),

@@ -42,7 +42,7 @@ export default function BlockView({ block, published, results, phone, uf }: Prop
     case "categorias": {
       const data = Object.fromEntries(
         Object.keys(PROPERTY_TYPES).map((type) => {
-          const ofType = published.filter((p) => p.property_type === type);
+          const ofType = published.filter((p) => p.property_types?.includes(type as PropertyType));
           const own = block.typeImages[type as PropertyType];
           const cover = ofType.find((p) => p.images.length > 0)?.images[0];
           return [type, { count: ofType.length, image: own ? siteImage(own) : cover ? imageUrl(cover) : null }];

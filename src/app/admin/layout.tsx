@@ -1,4 +1,5 @@
 import Link from "next/link";
+import IdleLogout from "@/components/IdleLogout";
 import Logo from "@/components/site/Logo";
 import { getPublishedContent } from "@/lib/content/get";
 
@@ -15,6 +16,7 @@ export default async function AdminShell({ children }: { children: React.ReactNo
         </div>
       </header>
       <main className="shell !max-w-5xl py-6">{children}</main>
+      <IdleLogout />
     </>
   );
 }

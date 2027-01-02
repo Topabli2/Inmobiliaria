@@ -57,7 +57,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const text = filters.q.replace(/[,()"\\%*_]/g, " ").trim();
   if (text) query = query.or(`title.ilike.%${text}%,sector.ilike.%${text}%,description.ilike.%${text}%`);
   if (filters.operacion) query = query.eq("operation", filters.operacion);
-  if (filters.tipo) query = query.eq("property_type", filters.tipo);
+  if (filters.tipo) query = query.contains("property_types", [filters.tipo]);
   if (filters.comuna) query = query.eq("comuna", filters.comuna);
   // "published" alimenta portada, categorías, destacada y comunas; "query" son los resultados filtrados.
   const [{ data, error }, overview, uf] = await Promise.all([
