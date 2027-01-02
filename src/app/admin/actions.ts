@@ -17,6 +17,8 @@ import {
 
 export type ActionResult = { error: string } | { error: null };
 
+const DENIED = "No se pudo: la propiedad no existe o pertenece a otro usuario.";
+
 /** Las server actions son endpoints públicos: se valida sesión y datos siempre. */
 function clean(id: string, input: PropertyInput): PropertyInput {
   const text = (value: unknown, max: number) => String(value ?? "").trim().slice(0, max);
@@ -85,7 +87,7 @@ export async function saveProperty(id: string, isNew: boolean, input: PropertyIn
     previous = current.data;
 
     const { error } = await supabase.from("properties").update(data).eq("id", id).select("id").single();
-    if (error) return { error: error.message };
+    if (error) return { error: DENIED };
   }
 
   // Fotos y videos quitados se borran solo después de guardar bien.
@@ -103,7 +105,7 @@ export async function setStatus(id: string, status: Status): Promise<ActionResul
   if (!Object.hasOwn(STATUSES, status)) return { error: "Estado no válido." };
 
   const { error } = await supabase.from("properties").update({ status }).eq("id", id).select("id").single();
-  if (error) return { error: error.message };
+  if (error) return { error: DENIED };
 
   revalidatePath("/admin");
   return { error: null };
@@ -113,7 +115,7 @@ export async function deleteProperty(id: string): Promise<ActionResult> {
   const supabase = await requireAdmin();
 
   const { data, error } = await supabase.from("properties").delete().eq("id", id).select("images, videos").single();
-  if (error) return { error: error.message };
+  if (error) return { error: DENIED };
   if (data.images.length) await supabase.storage.from(BUCKET).remove(data.images);
   if (data.videos.length) await supabase.storage.from(VIDEO_BUCKET).remove(data.videos);
 

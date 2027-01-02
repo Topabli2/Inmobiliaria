@@ -1,5 +1,6 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import PropertyForm from "@/components/PropertyForm";
+import { canManage } from "@/lib/roles";
 import { requireAdmin } from "@/lib/supabase/server";
 import { UUID_RE, type Property } from "@/lib/types";
 
@@ -11,6 +12,10 @@ export default async function EditPropertyPage({ params }: { params: Promise<{ i
   const { data, error } = await supabase.from("properties").select("*").eq("id", id).maybeSingle();
   if (error) throw new Error(error.message);
   if (!data) notFound();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!canManage(user, data)) redirect("/admin");
 
   return (
     <>

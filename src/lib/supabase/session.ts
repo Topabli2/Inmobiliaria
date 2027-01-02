@@ -7,6 +7,9 @@ import { ACTIVITY_COOKIE, activityCookieOptions, checkSession } from "@/lib/sess
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
 
+  // Recuperar contraseña se usa sin haber iniciado sesión.
+  if (["/admin/recuperar", "/admin/clave"].includes(request.nextUrl.pathname)) return response;
+
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,

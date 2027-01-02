@@ -54,3 +54,9 @@ Los datos de contacto y el nombre definidos en el editor reemplazan a los de `.e
 
 - Ejecuta `supabase/05-tipos-y-roles.sql` (con tu correo) para marcar al administrador. Las demás cuentas son agentes.
 - La sesión se cierra tras 30 minutos sin actividad o 12 horas desde el ingreso (`src/lib/session-policy.ts`).
+
+## Propietarios y recuperación de contraseña
+
+1. Ejecuta `supabase/06-propietarios.sql` (después del 05).
+2. Supabase > Authentication > URL Configuration: agrega `https://TU-DOMINIO/admin/clave` a Redirect URLs.
+3. Para enviar correos a los vendedores hay que configurar un SMTP propio en Supabase.

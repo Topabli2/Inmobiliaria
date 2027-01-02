@@ -37,6 +37,7 @@ export type PropertyInput = {
 
 export type Property = PropertyInput & {
   id: string;
+  created_by: string | null;
   created_at: string;
   updated_at: string;
 };
